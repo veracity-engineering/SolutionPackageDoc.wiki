@@ -8,7 +8,7 @@ Resources retrieved from this view point are from the perspective of a service,
 
 # Package Install
 
-Ensure you have configured to package NuGet Package Source or find the instructions [here](/articles/PackageInstall.md).
+Ensure you have configured to package NuGet Package Source or find the instructions [here](~/articles/PackageInstall.md).
 
 Package Manager Console
 ```
@@ -50,7 +50,7 @@ To configure a resource service, introduce configuration in the form of `OAuthHt
 Register the service or services using extensions methods available from the `DNVGL.Veracity.Services.Api.This.Extensions` namespace.
 
 `startup.cs`
-> Packages from `DNVGL.Veracity.Service.Api` are dependent on the [DNVGL.OAuth.Api.HttpClient](/articles/DNVGL.OAuth.Api.HttpClient.md) package, therefore the HttpClientFactory should also be injected.
+> Packages from `DNVGL.Veracity.Service.Api` are dependent on the [DNVGL.OAuth.Api.HttpClient](~/articles/DNVGL.OAuth.Api.HttpClient.md) package, therefore the HttpClientFactory should also be injected.
 ```cs
 public void ConfigureServices(IServiceCollection services)
 {

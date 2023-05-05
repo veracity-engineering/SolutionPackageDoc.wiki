@@ -1,5 +1,5 @@
-# - name: Introduction
-#   href: intro.md
+- name: Tutorials Page
+  href: index.md
 
 - name: DNVGL.OAuth.Web
   href: DNVGL.OAuth.Web.md

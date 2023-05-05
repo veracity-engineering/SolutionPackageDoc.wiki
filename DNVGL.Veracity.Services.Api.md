@@ -8,6 +8,6 @@ These packages allow developers to query and manipulate data from My services in
 As a client to API v3, the package is divided in to the following view points:
 | Name | Description | Supported authentication |
 |--|--|--|
-| [Directory](/articles/DNVGL.Veracity.Services.Api/DNVGL.Veracity.Services.Api.Directory.md) | Allows fetching and updating resources without a focus on a specifc user or service resource.  Recommended for core platform applications. | Client credentials |
-| [My](/articles/DNVGL.Veracity.Services.Api/DNVGL.Veracity.Services.Api.My.md) | Allows fetching information and making requests for a user authenticated by user credential flow. | User credentials |
-| [This](/articles/DNVGL.Veracity.Services.Api/DNVGL.Veracity.Services.Api.This.md) | Allows manipulation and retrieval of information related to a service where an application is authenticated as a service owner. | Client credentials |
+| [Directory](~/articles/DNVGL.Veracity.Services.Api/DNVGL.Veracity.Services.Api.Directory.md) | Allows fetching and updating resources without a focus on a specifc user or service resource.  Recommended for core platform applications. | Client credentials |
+| [My](~/articles/DNVGL.Veracity.Services.Api/DNVGL.Veracity.Services.Api.My.md) | Allows fetching information and making requests for a user authenticated by user credential flow. | User credentials |
+| [This](~/articles/DNVGL.Veracity.Services.Api/DNVGL.Veracity.Services.Api.This.md) | Allows manipulation and retrieval of information related to a service where an application is authenticated as a service owner. | Client credentials |
