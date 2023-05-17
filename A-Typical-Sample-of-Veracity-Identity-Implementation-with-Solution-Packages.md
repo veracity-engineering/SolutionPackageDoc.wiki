@@ -38,7 +38,7 @@
 		"Authority": "https://login.microsoftonline.com/ed815121-cdfa-4097-b524-e2b23cd36eb6/v2.0"
 		}
     }
-}
+]
 ```
 
 
@@ -95,6 +95,6 @@ public class ApiController : ControllerBase
 		var users = await _thisUsers.Resolve(email);
 		return Ok(users?.FirstOrDefault());
 	}
-]
+}
 
 ```
