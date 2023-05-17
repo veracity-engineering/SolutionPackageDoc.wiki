@@ -95,6 +95,6 @@ public class ApiController : ControllerBase
 		var users = await _thisUsers.Resolve(email);
 		return Ok(users?.FirstOrDefault());
 	}
-}
+]
 
 ```
