@@ -1,6 +1,13 @@
 # Get started with DNVGL.OAuth.Web 
 
-DNVGL.OAuth.Web is a .NETCore library for developers to simplify the work of setting up OpenId Connection authentication (OIDC) such as Veracity or Azure AD B2C for ASP.NET Core web project.
+DNV.OAuth.Web is a .NETCore library for developers to simplify the work of setting up OpenId Connection authentication (OIDC) such as Veracity or Azure AD B2C for ASP.NET Core web project.
+
+Below samples will show you how to do authentication through Veracity.
+
+---
+# Prerequisites
+
+Please create an App resource in Veracity developer (https://developer.veracity.com/) and copy out the client id and client secret for the use in further steps below. Please follow the tutorials from here: https://developer.veracity.com/docs/section/developerexperience/introduction.
 
 ---
 
@@ -19,12 +26,12 @@ PM> `Install-Package DNVGL.OAuth.Web`
 
 # Basic Authentication Usage
 
-To simplify your authentication implementation of Veracity for your ASP.NET Core web project, you need to add 3 blocks of codes to `Startup.cs`.
+To simplify your authentication implementation of Veracity for your .Net 6+ web project, you need to add 3 blocks of codes to `Startup.cs`.
 
 1. Add namespace reference. 
 
 ```csharp
-using DNVGL.OAuth.Web;
+using DNV.OAuth.Web;
 ```
 
 2. Add `AddOidc` extension method to `ConfigureServices`.
@@ -32,14 +39,13 @@ using DNVGL.OAuth.Web;
 public void ConfigureServices(IServiceCollection services)
 {
 	...
-	services.AddOidc(o =>
+	var oidcOptions = new OidcOptions
 	{
-		o.Authority = "<Authority>";
-		o.ClientId = "<ClientId>";
-		o.ClientSecret = "<ClientSecret>";
-		o.Resource = "<Resource>";
-		o.Scopes = new[] { "<Scope>" };
-	});
+		Authority = "<Authority>",
+		ClientId = "<ClientId>",
+		Scopes = new[] { "<Scope>" },
+	};
+	services.AddOidc(oidcOptions);
 	...
 }
 ```
@@ -56,9 +62,9 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 
 4. Then you could launch your project and access an action in a controller that decorated with `[Authorize]`, a challenge request will be sent to IDP(Microsoft or Veracity) to start the authentication process, and the `HttpContext` will be filled with authentication result. 
 
-![](images/DNVGL.OAuth.Web/challenge.png)
+![](images/DNV.OAuth.Web/challenge.png)
 
-5. A sample project is ready for you to try out: [SimpleOidc](//SimpleOidc).
+5. A sample project is ready for you to try out: [OidcOAuthSample](//SimpleOidc).
 
 ---
 
@@ -111,18 +117,7 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-3. Calling `AddDistributedTokenCache` will have `IDistributedCache` attached to MSAL client app behind the scene, and the token acquiring process will be replaced by MSAL client app.
-
-```csharp
-public void ConfigureServices(IServiceCollection services)
-{
-	...
-	services.AddDistributedTokenCache(oidcOptions);
-	...
-}
-```
-
-4. Don't forget to add `AddOidc` after what you did previously.
+3. Don't forget to add `AddOidc` after what you did previously.
 
 ```csharp
 public void ConfigureServices(IServiceCollection services)
@@ -133,6 +128,16 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-5. A sample project is ready for you to try out: [TokenCacheDemo](//TokenCacheDemo).
+4. Add `UseAuthentication` and `UseAuthorization` extension methods to `Configure`.
+```csharp
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+	...
+	app.UseAuthentication().UseAuthorization();
+	...
+}
+```
+
+5. A sample project is ready for you to try out: [TokenCacheSample](//TokenCacheDemo).
 
 ---

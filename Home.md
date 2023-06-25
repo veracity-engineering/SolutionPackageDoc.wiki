@@ -4,7 +4,7 @@ A collection of packages and tools for developers to support rapid, robust and e
 Some of the supported features include:
 
 ## Authentication
-- [OpenId connection authentication](DNVGL.OAuth.Web.md)
+- [OpenId connection authentication](DNV.OAuth.Web.md)
 
 - [OAuth HTTP client factory](DNVGL.OAuth.Api.HttpClient.md)
 

@@ -7,7 +7,7 @@ An **Options** window will appear, select the Package Sources node on the left h
 ```
 https://dnvgl-one.pkgs.visualstudio.com/_packaging/DNVGL.SolutionPackage/nuget/v3/index.json
 ```
-![Package sources configuration](images//DNVGL.OAuth.Web/add-feed.png)
+![Package sources configuration](images//DNV.OAuth.Web/add-feed.png)
 
 Click OK to complete.
 
