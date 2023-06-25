@@ -1,4 +1,4 @@
-# Get started with DNVGL.OAuth.Web 
+# Get started with DNV.OAuth.Web 
 
 DNV.OAuth.Web is a .NETCore library for developers to simplify the work of setting up OpenId Connection authentication (OIDC) such as Veracity or Azure AD B2C for ASP.NET Core web project.
 
@@ -19,7 +19,7 @@ Ensure you have configured to package NuGet Package Source or find the instructi
 Package Manager Console
 
 ```
-PM> `Install-Package DNVGL.OAuth.Web`
+PM> `Install-Package DNV.OAuth.Web`
 ```
 
 ---
@@ -64,7 +64,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 
 ![](images/DNV.OAuth.Web/challenge.png)
 
-5. A sample project is ready for you to try out: [OidcOAuthSample](//SimpleOidc).
+5. A sample project is ready for you to try out: [OidcOAuthSample](https://github.com/veracity-engineering/SolutionPackageDoc/tree/master/samples/OidcOAuthSample).
 
 ---
 
@@ -138,6 +138,106 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 }
 ```
 
-5. A sample project is ready for you to try out: [TokenCacheSample](//TokenCacheDemo).
+5. A sample project is ready for you to try out: [TokenCacheSample](https://github.com/veracity-engineering/SolutionPackageDoc/tree/master/samples/TokenCacheSample).
 
 ---
+# Authorize Api with a specific JWT scheme 
+
+1. Create two Api resources (tick the checkbox "This is an API") in Veracity developer and copy out the client ids. Then for both Apis, add client application using the client id you created in the beginning. 
+
+2. Add the JWT options with two authentication themes in appsettings.json
+```csharp
+	"JwtOptions": {
+		"App1": {
+			"AuthorizationPolicyName": "Policy1",
+			"Authority": "<Authority>",
+			"ClientId": "<client id of Api 1>"
+		},
+		"App2": {
+			"AuthorizationPolicyName": "Policy2",
+			"Authority": "<Authority>",
+			"ClientId": "<client id of Api 2>"
+		}
+	}
+```
+
+3. Configure services to use JWT options
+```csharp
+services.AddJwt(this.Configuration.GetSection("JwtOptions").GetChildren());
+```
+
+4. Create controller authorized by JWT authentication theme
+```csharp
+	[ApiController]
+	[Route("api/[controller]")]
+	public class TestController : ControllerBase
+	{
+        /// <summary>
+        /// requires token from App1
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet("mobile")]
+		[Authorize(AuthenticationSchemes = "App1")]
+		public IEnumerable<KeyValuePair<string, string>> GetMobileClaims()
+		{
+			return this.User.Claims.Select(c => new KeyValuePair<string, string>(c.Type, c.Value));
+		}
+
+		/// <summary>
+		/// requires token from App2
+		/// </summary>
+		/// <returns></returns>
+		[HttpGet("janus")]
+		[Authorize(AuthenticationSchemes = "App2")]
+		public IEnumerable<KeyValuePair<string, string>> GetJanusClaims()
+		{
+			return this.User.Claims.Select(c => new KeyValuePair<string, string>(c.Type, c.Value));
+		}
+	}
+```
+
+5. Configure swagger
+
+	a. Add swagger options in appsettings.json
+```csharp
+	"SwaggerOptions": {
+		"Enabled": true,
+		"Version": "v1",
+		"DocumentTitle": "Demo API",
+		"ClientId": "<put your client id here>",
+		"ClientSecret": "<put your client secret here>",
+		"AuthCodeFlow": {
+			"AuthorizationUrl": "<Authorization url>",
+			"TokenUrl": "<Token url>",
+			"Scopes": {
+				"App1": "<scope for App 1>",
+				"App2": "<scope for App 2>"
+			}
+		},
+		"ClientCredsFlow": {
+			"AuthorizationUrl": "<Authorization url>",
+			"TokenUrl": "<Token url>",
+			"Scopes": {
+				"App1": "<scope for App 1>",
+				"App2": "<scope for App 2>"
+			}
+		}
+	}
+```
+
+6. Add the code snippet below to your Start.cs file
+	
+```csharp
+	// ConfigureServices
+	services.AddSwagger(o => this.Configuration.Bind("SwaggerOptions", o));
+```
+
+```csharp
+	//Configure
+	app.UseSwaggerWithUI(o => this.Configuration.Bind("SwaggerOptions", o));
+```
+
+7. Verify the authentication
+Run the program and go to the swagger page, obtain the token through the authorization button by providing the client id/secrets of the app created in the beginning. Then you can execute the Api request in TestController and (hopefully) get a 200 Ok response, which means that the authorization worked as intended. Please select the correct scope aligned with the authentication theme when test the api.
+
+8. A sample project is ready for you to try out: [DemoSample](https://github.com/veracity-engineering/SolutionPackageDoc/tree/master/samples/DNV.OAuth.Demo).
