@@ -64,7 +64,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 
 ![](images/DNV.OAuth.Web/challenge.png)
 
-5. A sample project is ready for you to try out: [OidcOAuthSample](//SimpleOidc).
+5. A sample project is ready for you to try out: [OidcOAuthSample](https://github.com/veracity-engineering/SolutionPackageDoc/tree/master/samples/OidcOAuthSample).
 
 ---
 
@@ -138,6 +138,6 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 }
 ```
 
-5. A sample project is ready for you to try out: [TokenCacheSample](//TokenCacheDemo).
+5. A sample project is ready for you to try out: [TokenCacheSample](https://github.com/veracity-engineering/SolutionPackageDoc/tree/master/samples/TokenCacheSample).
 
 ---
