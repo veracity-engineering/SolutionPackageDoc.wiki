@@ -147,18 +147,18 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 
 2. Add the JWT options with two authentication themes in appsettings.json
 ```csharp
-	"JwtOptions": {
-		"App1": {
-			"AuthorizationPolicyName": "Policy1",
-			"Authority": "<Authority>",
-			"ClientId": "<client id of Api 1>"
-		},
-		"App2": {
-			"AuthorizationPolicyName": "Policy2",
-			"Authority": "<Authority>",
-			"ClientId": "<client id of Api 2>"
-		}
+"JwtOptions": {
+	"App1": {
+		"AuthorizationPolicyName": "Policy1",
+		"Authority": "<Authority>",
+		"ClientId": "<client id of Api 1>"
+	},
+	"App2": {
+		"AuthorizationPolicyName": "Policy2",
+		"Authority": "<Authority>",
+		"ClientId": "<client id of Api 2>"
 	}
+}
 ```
 
 3. Configure services to use JWT options
@@ -168,73 +168,73 @@ services.AddJwt(this.Configuration.GetSection("JwtOptions").GetChildren());
 
 4. Create controller authorized by JWT authentication theme
 ```csharp
-	[ApiController]
-	[Route("api/[controller]")]
-	public class TestController : ControllerBase
+[ApiController]
+[Route("api/[controller]")]
+public class TestController : ControllerBase
+{
+	/// <summary>
+	/// requires token from App1
+	/// </summary>
+	/// <returns></returns>
+	[HttpGet("mobile")]
+	[Authorize(AuthenticationSchemes = "App1")]
+	public IEnumerable<KeyValuePair<string, string>> GetMobileClaims()
 	{
-        /// <summary>
-        /// requires token from App1
-        /// </summary>
-        /// <returns></returns>
-        [HttpGet("mobile")]
-		[Authorize(AuthenticationSchemes = "App1")]
-		public IEnumerable<KeyValuePair<string, string>> GetMobileClaims()
-		{
-			return this.User.Claims.Select(c => new KeyValuePair<string, string>(c.Type, c.Value));
-		}
-
-		/// <summary>
-		/// requires token from App2
-		/// </summary>
-		/// <returns></returns>
-		[HttpGet("janus")]
-		[Authorize(AuthenticationSchemes = "App2")]
-		public IEnumerable<KeyValuePair<string, string>> GetJanusClaims()
-		{
-			return this.User.Claims.Select(c => new KeyValuePair<string, string>(c.Type, c.Value));
-		}
+		return this.User.Claims.Select(c => new KeyValuePair<string, string>(c.Type, c.Value));
 	}
+
+	/// <summary>
+	/// requires token from App2
+	/// </summary>
+	/// <returns></returns>
+	[HttpGet("janus")]
+	[Authorize(AuthenticationSchemes = "App2")]
+	public IEnumerable<KeyValuePair<string, string>> GetJanusClaims()
+	{
+		return this.User.Claims.Select(c => new KeyValuePair<string, string>(c.Type, c.Value));
+	}
+}
 ```
 
 5. Configure swagger
 
 	a. Add swagger options in appsettings.json
 ```csharp
-	"SwaggerOptions": {
-		"Enabled": true,
-		"Version": "v1",
-		"DocumentTitle": "Demo API",
-		"ClientId": "<put your client id here>",
-		"ClientSecret": "<put your client secret here>",
-		"AuthCodeFlow": {
-			"AuthorizationUrl": "<Authorization url>",
-			"TokenUrl": "<Token url>",
-			"Scopes": {
-				"App1": "<scope for App 1>",
-				"App2": "<scope for App 2>"
-			}
-		},
-		"ClientCredsFlow": {
-			"AuthorizationUrl": "<Authorization url>",
-			"TokenUrl": "<Token url>",
-			"Scopes": {
-				"App1": "<scope for App 1>",
-				"App2": "<scope for App 2>"
-			}
+"SwaggerOptions": {
+	"Enabled": true,
+	"Version": "v1",
+	"DocumentTitle": "Demo API",
+	"ClientId": "<put your client id here>",
+	"ClientSecret": "<put your client secret here>",
+	"AuthCodeFlow": {
+		"AuthorizationUrl": "<Authorization url>",
+		"TokenUrl": "<Token url>",
+		"Scopes": {
+			"App1": "<scope for App 1>",
+			"App2": "<scope for App 2>"
+		}
+	},
+	"ClientCredsFlow": {
+		"AuthorizationUrl": "<Authorization url>",
+		"TokenUrl": "<Token url>",
+		"Scopes": {
+			"App1": "<scope for App 1>",
+			"App2": "<scope for App 2>"
 		}
 	}
+}
 ```
 
 6. Add the code snippet below to your Start.cs file
 	
 ```csharp
-	// ConfigureServices
-	services.AddSwagger(o => this.Configuration.Bind("SwaggerOptions", o));
+// ConfigureServices
+services.AddSwagger(o => this.Configuration.Bind("SwaggerOptions", o));
 ```
 
 ```csharp
-	//Configure
-	app.UseSwaggerWithUI(o => this.Configuration.Bind("SwaggerOptions", o));
+//Configure
+app.UseSwaggerWithUI(o => this.Configuration.Bind("SwaggerOptions", o));
 ```
 
 7. Verify the authentication
