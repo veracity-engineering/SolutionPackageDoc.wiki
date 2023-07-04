@@ -6,8 +6,17 @@ The `DNV.Context.ServiceBus package` is a .Net library which provides some exten
 ## Basic example
 ### Send Message With Context
 
-Get the `IContextAccessor<>` at first, and then call the extension methond `SendMessageAsync<>(message, context)` with the context. It will send the context within the message. 
-The correlation id will be set into `message.CorrelationId`, and the detailed context will be set into the customerized key(`X-Ambient-Context-{typeof(T).Name}`) inside the message property `ApplicationProperties`.
+You can self define the context payload, ex
+```cs
+public class SampleContext
+    {
+        public string Name { get; set; }
+        public string SampleData { get; set; }
+    }
+```
+
+Before start sending the message, get the `IContextAccessor<>` at first, and then call the extension method `SendMessageAsync<>(message, context)` with the context. It will send the context within the message. 
+The correlation id will be set into `message.CorrelationId`, and the detailed context will be set into the customized key(`X-Ambient-Context-{typeof(T).Name}`) inside the message property `ApplicationProperties`.
 
 ![A sample message with context inside Service Bus Explorer](../images/context/servicebusexploresample.PNG)
 
@@ -41,7 +50,7 @@ public class ExampleController : Controller
 ```
 
 ### Receive Message With Context
-Mainly call the extension methond `InitializeContext<T>(context)` of `Func<ProcessMessageEventArgs, Task>` and register it with the servicebus processor, it will help to build the context from the received message.
+Mainly call the extension method `InitializeContext<T>(context)` of `Func<ProcessMessageEventArgs, Task>` and register it with the servicebus processor, it will help to build the context from the received message.
 
 ```cs
 var client = new ServiceBusClient(connectionString);
