@@ -1,5 +1,5 @@
 ﻿# DNV.Context.ServiceBus
-The `DNV.Context.ServiceBus pacakge` is a .Net library which provides some extension method based on `Azure.Messaging.ServiceBus` for sending and receiving messages with ambient context(`IContextAccessor<>`).
+The `DNV.Context.ServiceBus package` is a .Net library which provides some extension method based on `Azure.Messaging.ServiceBus` for sending and receiving messages with ambient context(`IContextAccessor<>`).
 
 ---
 
@@ -8,6 +8,8 @@ The `DNV.Context.ServiceBus pacakge` is a .Net library which provides some exten
 
 Get the `IContextAccessor<>` at first, and then call the extension methond `SendMessageAsync<>(message, context)` with the context. It will send the context within the message. 
 The correlation id will be set into `message.CorrelationId`, and the detailed context will be set into the customerized key(`X-Ambient-Context-{typeof(T).Name}`) inside the message property `ApplicationProperties`.
+
+![A sample message with context inside Service Bus Explorer](../images/context/servicebusexploresample.PNG)
 
 ```cs
 public class ExampleController : Controller
