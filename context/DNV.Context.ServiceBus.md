@@ -50,6 +50,7 @@ public class ExampleController : Controller
 ```
 
 ### Receive Message With Context
+
 Mainly call the extension method `InitializeContext<T>(context)` of `Func<ProcessMessageEventArgs, Task>` and register it with the servicebus processor, it will help to build the context from the received message.
 
 ```cs
