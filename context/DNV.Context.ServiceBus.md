@@ -18,7 +18,7 @@ public class SampleContext
 Before start sending the message, get the `IContextAccessor<>` at first, and then call the extension method `SendMessageAsync<>(message, context)` with the context. It will send the context within the message. 
 The correlation id will be set into `message.CorrelationId`, and the detailed context will be set into the customized key(`X-Ambient-Context-{typeof(T).Name}`) inside the message property `ApplicationProperties`.
 
-![A sample message with context inside Service Bus Explorer](../images/context/servicebusexploresample.PNG)
+![A sample message with context inside Service Bus Explorer](images/context/servicebusexploresample.PNG)
 
 ```cs
 public class ExampleController : Controller
