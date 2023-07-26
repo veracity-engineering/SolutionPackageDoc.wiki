@@ -1,11 +1,20 @@
 # Secrets Manager
-The `DNV.SecretsManager` package is a command line tool for managing secrets from the Azure KeyVault or Azure DevOps Variable Groups.
+The `DNV.SecretsManager` package is a command line tool for managing secrets in Azure KeyVault or Azure DevOps Variable Groups.
 
 This tool allows secrets to be downloaded and uploaded as structured JSON files, meaning secrets may be uploaded in structured collections where previously they might have been maintained individually.
 
 ## What it does
-Given a large collection of key vault secrets in an Azure Key vault such as those shown below:
-![KeyVault secrets](images/DNV.SecretsManager/keyvault-secrets.png)
+Given a collection of key vault secrets in an Azure Key vault for e.g:
+
+| Name | Type | Status | Expiration date |
+|--|--|--|--|
+| Account--BaseUrl | text/plain | Enabled | |
+| Company--ApiKey | text/plain | Enabled | |
+| Company--Authority | text/plain | Enabled | |
+| Company--ClientId | text/plain | Enabled | |
+| Company--ClientSecret | text/plain | Enabled | |
+| Emailer--BaseUri | text/plain | Enabled | |
+| Emailer--FunctionKey | text/plain | Enabled | |
 
 The secrets manager tool could be executed with a command:
 
@@ -25,22 +34,13 @@ The resulting `output-file.json` would look like:
     "Authority": <secret value>,
     "BaseUrl": <secret value>,
     "ClientId": <secret value>,
-    "ClientSecret": <secret value>,
-    "Resource": <secret value>
-  },
-  "Customer": {
-    "ApiKey": <secret value>,
-    "Authority": <secret value>,
-    "BaseUrl": <secret value>,
-    "ClientId": <secret value>,
-    "ClientSecret": <secret value>,
-    "IsApiKeyOnly": <secret value>,
-    "Resource": <secret value>
+    "ClientSecret": <secret value>
   },
   "Emailer": {
     "BaseUri": <secret value>,
     "FunctionKey": <secret value>
-  ...
+  }
+}
 ```
 
 Conversely, an input json file (`input-file.json`) could be uploaded to an Azure Key vault by executing a command:
@@ -54,7 +54,7 @@ The secrets manager assumes a convention where the parent-child relationship bet
 In practice this means: to express that `Company` is the parent of `ApiKey` a key would be named `Company--ApiKey`, if there exists multiple children to a parent they would be aggregated in to a single parent as may be seen in the result above with keys: `Company--ApiKey`, `Company--Authority` and `Company--BaseUrl` etc.  Parent-child relationships may extend to far greater depth than the example given.
 
 ## Arrays
-It is also possible to include arrays of data in your configuration.  To express a collection of values in an array the indexes should be included explicity declared in place of the child name.  For example, an array may be expressed with a collection of the following keys: `Names--0`, `Names--1`, `Names--2` which would result in the following JSON:
+It is also possible to include arrays of data in your configuration.
 
 ```json
 {
@@ -66,6 +66,14 @@ It is also possible to include arrays of data in your configuration.  To express
 }
 ```
 
+Uploading this would result in a set of secrets with indexes included in their keys:
+
+| Name | Type | Status | Expiration date |
+|--|--|--|--|
+| Names--0 | text/plain | Enabled | |
+| Names--1 | text/plain | Enabled | |
+| Names--2 | text/plain | Enabled | |
+
 ---
 # Useage
 
@@ -74,7 +82,7 @@ secretsmanager   <command> [<args>]
 
 Commands:
         keyvault        Download or upload secrets from/to Azure Keyvault
-        variablegroup   Download or upload secrets from/to Azure Keyvault
+        variablegroup   Download or upload secrets from/to Azure DevOps Variable Group
 ```
 
 ---
